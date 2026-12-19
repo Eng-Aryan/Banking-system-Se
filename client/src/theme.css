@@ -1,17 +1,92 @@
-/* "Emerald Private Bank" theme: loaded after styles.css, overrides the palette and adds the new pages */
-:root{--bg:#04100d;--ink:#ecfdf5;--mute:#8fb3a6;--glass:rgba(236,253,245,.05);--glass2:rgba(236,253,245,.09);--line:rgba(167,243,208,.13);--brand:#10b981;--brand2:#0ea5a4;--gold:#e9c46a;--good:#4ade80;--r:20px;--disp:'Sora',system-ui,sans-serif}
-[data-theme=light]{--bg:#f1f8f5;--ink:#06231a;--mute:#4d6b60;--glass:rgba(255,255,255,.82);--line:rgba(6,35,26,.1)}
-.mesh i:nth-child(1){background:#059669}.mesh i:nth-child(2){background:#0ea5a4}.mesh i:nth-child(3){background:#b8892b}
-.btn{background:linear-gradient(135deg,#10b981,#0ea5a4)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.card-face{background:linear-gradient(135deg,#064e3b,#0f766e 55%,#b8892b 140%)!important}
+/* ==========================================================================
+   Color themes. Loaded after styles.css, so these variables replace its palette.
+   Three palettes (aurora · royal · sunset), each with a dark and a light mode.
+   The palette is chosen with the round color button in the app and is saved in the browser.
+   To change the default palette, edit the fallback in src/main.jsx.
+   ========================================================================== */
+:root { --disp: 'Sora', system-ui, sans-serif; --r: 22px; --on-brand: #fff; }
+
+/* ---------- AURORA · midnight, violet & pink ---------- */
+[data-palette=aurora]:not([data-theme=light]) {
+  --bg: #070817; --ink: #f2f4ff; --mute: #9ba3cc; --glass: rgba(255,255,255,.05); --glass2: rgba(255,255,255,.09); --line: rgba(167,176,255,.15);
+  --brand: #a78bfa; --brand2: #67e8f9; --gold: #f9a8d4; --good: #34d399; --bad: #fb7185;
+  --g1: #7c3aed; --g2: #c026d3; --ring: rgba(167,139,250,.30); --glow: rgba(124,58,237,.55);
+  --m1: #5b3df5; --m2: #0ea5e9; --m3: #ec4899; --card: linear-gradient(135deg,#2e1f8f 0%,#6d28d9 55%,#be185d 135%);
+  --shadow: 0 24px 50px -24px rgba(0,0,0,.75);
+}
+[data-palette=aurora][data-theme=light] {
+  --bg: #f5f4ff; --ink: #15123a; --mute: #5f5b86; --glass: rgba(255,255,255,.78); --glass2: #fff; --line: rgba(76,50,170,.13);
+  --brand: #6d28d9; --brand2: #0e7490; --gold: #be185d; --good: #0f9f6e; --bad: #e11d48;
+  --g1: #6d28d9; --g2: #a21caf; --ring: rgba(109,40,217,.22); --glow: rgba(109,40,217,.45);
+  --m1: #8b5cf6; --m2: #38bdf8; --m3: #f472b6; --card: linear-gradient(135deg,#3b2bb5 0%,#7c3aed 55%,#db2777 135%);
+  --shadow: 0 24px 40px -26px rgba(76,29,149,.38);
+}
+
+/* ---------- ROYAL · navy & gold ---------- */
+[data-palette=royal]:not([data-theme=light]) {
+  --bg: #060b18; --ink: #f6f1e4; --mute: #9aa4bf; --glass: rgba(255,255,255,.045); --glass2: rgba(255,255,255,.08); --line: rgba(232,190,108,.17);
+  --brand: #e8bd62; --brand2: #f7e0a3; --gold: #f2c76b; --good: #4ade80; --bad: #fb7185;
+  --g1: #f3cb73; --g2: #c88a2a; --on-brand: #1b1204; --ring: rgba(232,189,98,.30); --glow: rgba(214,160,60,.45);
+  --m1: #1e3a8a; --m2: #3b4fc4; --m3: #b8862b; --card: linear-gradient(135deg,#0d1b45 0%,#1c3170 55%,#a8741f 140%);
+  --shadow: 0 24px 50px -24px rgba(0,0,0,.8);
+}
+[data-palette=royal][data-theme=light] {
+  --bg: #f7f3e8; --ink: #0e1633; --mute: #5d6580; --glass: rgba(255,255,255,.82); --glass2: #fff; --line: rgba(14,22,51,.11);
+  --brand: #8a5d0c; --brand2: #1e3a8a; --gold: #a8741f; --good: #0f9f6e; --bad: #e11d48;
+  --g1: #1d3a8a; --g2: #3a5bc0; --on-brand: #fff; --ring: rgba(29,58,138,.22); --glow: rgba(29,58,138,.4);
+  --m1: #3b5bdb; --m2: #7c8cf0; --m3: #e0b050; --card: linear-gradient(135deg,#0d1b45 0%,#1f3a85 55%,#b8802a 140%);
+  --shadow: 0 24px 40px -26px rgba(20,35,90,.35);
+}
+
+/* ---------- SUNSET · plum, rose & orange ---------- */
+[data-palette=sunset]:not([data-theme=light]) {
+  --bg: #12060f; --ink: #fff1f3; --mute: #c7a3b0; --glass: rgba(255,255,255,.05); --glass2: rgba(255,255,255,.09); --line: rgba(255,170,190,.16);
+  --brand: #fb7185; --brand2: #fdba74; --gold: #fbbf77; --good: #4ade80; --bad: #ff8fa3;
+  --g1: #e11d48; --g2: #d9480f; --ring: rgba(251,113,133,.30); --glow: rgba(225,29,72,.5);
+  --m1: #be123c; --m2: #ea580c; --m3: #7e22ce; --card: linear-gradient(135deg,#4a0a1d 0%,#be123c 55%,#f97316 140%);
+  --shadow: 0 24px 50px -24px rgba(0,0,0,.8);
+}
+[data-palette=sunset][data-theme=light] {
+  --bg: #fff5f2; --ink: #2b0f18; --mute: #7d5661; --glass: rgba(255,255,255,.82); --glass2: #fff; --line: rgba(120,30,50,.12);
+  --brand: #be123c; --brand2: #c2410c; --gold: #c2410c; --good: #0f9f6e; --bad: #e11d48;
+  --g1: #e11d48; --g2: #d9480f; --ring: rgba(225,29,72,.2); --glow: rgba(225,29,72,.4);
+  --m1: #fb7185; --m2: #fdba74; --m3: #c084fc; --card: linear-gradient(135deg,#7f1232 0%,#d6204f 55%,#f97316 140%);
+  --shadow: 0 24px 40px -26px rgba(130,30,60,.35);
+}
+
+/* ---------- applying the palette to the interface ---------- */
+:root { --grad: linear-gradient(135deg, var(--g1), var(--g2)); }
+.mesh i:nth-child(1) { background: var(--m1) }
+.mesh i:nth-child(2) { background: var(--m2) }
+.mesh i:nth-child(3) { background: var(--m3) }
+input:focus, select:focus { box-shadow: 0 0 0 4px var(--ring) }
+.btn { background: var(--grad); color: var(--on-brand) }
+.btn:hover { box-shadow: 0 14px 30px -12px var(--glow) }
+.btn.ghost { background: var(--glass2); color: var(--ink); border: 1px solid var(--line) }
+.chips .on, .avatar { color: var(--on-brand) }
+.glass, .panel { box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.06) }
+[data-theme=light] .glass, [data-theme=light] .panel { box-shadow: var(--shadow), inset 0 1px 0 #fff }
+.card-face { background: var(--card) !important; box-shadow: 0 32px 60px -26px var(--glow) !important }
+.card-face small { color: rgba(255,255,255,.78) }
+.dot { background: color-mix(in srgb, var(--good) 15%, transparent) }
+.dot.out { background: color-mix(in srgb, var(--bad) 15%, transparent) }
+.bar { background: var(--glass2) }
+.bar i { background: var(--grad) }
+.bar[role=img] { background: color-mix(in srgb, var(--bad) 35%, transparent) }   /* money in vs out: green = in, red = out */
+.bar[role=img] i { background: var(--good) }
+
+/* palette switcher (round color button) */
+.swatch { width: 20px; height: 20px; border-radius: 50%; background: conic-gradient(from 200deg, var(--g1), var(--g2), var(--brand2), var(--g1)); box-shadow: 0 0 0 2px var(--glass2), 0 0 14px -2px var(--glow) }
+.auth-palette { position: fixed; top: 18px; right: 18px; z-index: 5 }
+
+/* ---------- pages added later (cards, goals) ---------- */
 .pg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .pg-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.vcard{position:relative;border-radius:22px;padding:22px;min-height:190px;color:#fff;background:linear-gradient(135deg,#065f46,#0f766e 60%,#a16207 150%);box-shadow:0 24px 40px -24px #000;overflow:hidden;transition:transform .3s}
+.vcard{position:relative;border-radius:22px;padding:22px;min-height:190px;color:#fff;background:var(--card);box-shadow:0 24px 40px -24px var(--glow);overflow:hidden;transition:transform .3s}
 .vcard:hover{transform:translateY(-4px) rotate(-.4deg)}.vcard.off{filter:grayscale(.9) brightness(.7)}
 .vcard .pan{font:600 1.25rem/1 ui-monospace,monospace;letter-spacing:.12em;margin:34px 0 14px}.vcard .row2{display:flex;justify-content:space-between;font-size:.85rem;opacity:.9}
-.vcard .chip{width:42px;height:30px;border-radius:7px;background:linear-gradient(135deg,#f5d98b,#b8892b)}
+.vcard .chip{width:42px;height:30px;border-radius:7px;background:linear-gradient(135deg,#f8dd96,#c8963e)}
 .tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tools-row .btn{padding:9px 14px;font-size:.85rem;border-radius:11px}
-.bar{height:10px;border-radius:99px;background:var(--glass2);overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#e9c46a);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .mini-in{display:flex;gap:8px;margin-top:10px}.mini-in input{flex:1;min-width:0}
 
 /* password reset: confirmation message */
