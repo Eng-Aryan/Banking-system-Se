@@ -9,6 +9,7 @@ import { runMonthlyInterest } from './services/interest.js';
 import { isLastDayOfMonth } from './services/finance.js';
 
 try { assertConfig(); } catch (e) { console.error(e.message); process.exit(1); }
+if (!env.smtpHost) console.warn('SMTP_HOST is not set: password reset links will be printed in this log instead of being e-mailed.');
 await connectDb();
 await Promise.all(Object.values(mongoose.models).map((m) => m.init()));   // build indexes (unique account numbers, ledger chain)
 if (env.adminEmail && env.adminPassword && !(await User.exists({ email: env.adminEmail.toLowerCase() }))) {
