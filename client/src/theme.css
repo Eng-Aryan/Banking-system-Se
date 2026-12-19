@@ -13,3 +13,6 @@
 .tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tools-row .btn{padding:9px 14px;font-size:.85rem;border-radius:11px}
 .bar{height:10px;border-radius:99px;background:var(--glass2);overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#e9c46a);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .mini-in{display:flex;gap:8px;margin-top:10px}.mini-in input{flex:1;min-width:0}
+
+/* password reset: confirmation message */
+.notice { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: .9rem; color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); }
