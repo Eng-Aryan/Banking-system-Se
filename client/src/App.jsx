@@ -32,13 +32,20 @@ const strength = (p) => [p.length >= 10, /[a-z]/.test(p) && /[A-Z]/.test(p), /\d
 const LINES = ['Send money in seconds.', 'Guarded by two-factor security.', 'Every move, always in view.'];
 
 function Auth({ onDone }) {
-  const [mode, setMode] = useState('login'); const [f, setF] = useState({ name: '', email: '', password: '', code: '', accountType: 'current' });
+  const resetToken = useRef(location.hash.match(/^#reset=([0-9a-f]{64})$/)?.[1]); // link from the password-reset e-mail
+  const [mode, setMode] = useState(resetToken.current ? 'reset' : 'login'); const [msg, setMsg] = useState(''); const [f, setF] = useState({ name: '', email: '', password: '', code: '', accountType: 'current' });
   const [need, setNeed] = useState(false); const [face, setFace] = useState(false); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false); const [i, setI] = useState(0);
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % LINES.length), 3800); return () => clearInterval(t); }, []);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const fld = (label, k, p = {}) => <div className="fl"><input placeholder=" " value={f[k]} onChange={set(k)} required {...p} /><span>{label}</span></div>;
   const submit = async (e) => {
-    e.preventDefault(); setBusy(true); setErr('');
+    e.preventDefault(); setBusy(true); setErr(''); setMsg('');
+    if (mode === 'forgot' || mode === 'reset') {
+      try {
+        if (mode === 'forgot') { const r = await api('/auth/forgot', { email: f.email }); setMsg(r.message); }
+        else { await api('/auth/reset', { token: resetToken.current, password: f.password }); history.replaceState(null, '', location.pathname); resetToken.current = undefined; setF({ ...f, password: '' }); setMode('login'); setMsg('Password updated. Sign in with your new password.'); }
+      } catch (x) { setErr(x.message); } setBusy(false); return;
+    }
     try { const r = await api(mode === 'login' ? '/auth/login' : '/auth/register', f); if (r.needFace) setFace(true); else onDone(); } catch (x) { if (x.data?.need2fa) setNeed(true); setErr(x.message); } setBusy(false);
   };
   const s = strength(f.password);
@@ -52,17 +59,20 @@ function Auth({ onDone }) {
           <div className="mini b"><Icon n="shield" /> 2-step verified</div>
           <div className="mini c"><small>Salary</small><b className="in">+ $2,400.00</b></div></div></section>
       <form className="auth-form glass" onSubmit={submit} key={mode}>
-        <h2>{mode === 'login' ? 'Welcome back' : 'Open your account'}</h2>
+        <h2>{{ login: 'Welcome back', register: 'Open your account', forgot: 'Forgot your password?', reset: 'Choose a new password' }[mode]}</h2>
+        {mode === 'forgot' && <small>Enter your e-mail and we will send you a link to reset your password.</small>}
         {mode === 'register' && fld('Full name', 'name', { autoComplete: 'name' })}
         {mode === 'register' && <label className="acct-type">Account type<select value={f.accountType} onChange={set('accountType')}><option value="current">Current · overdraft up to $500</option><option value="savings">Savings · 2.5% yearly interest</option></select></label>}
-        {fld('Email', 'email', { type: 'email', autoComplete: 'email' })}
-        {fld('Password', 'password', { type: 'password', autoComplete: mode === 'login' ? 'current-password' : 'new-password' })}
-        {mode === 'register' && <><div className="meter" data-s={s} style={{ '--s': s }}><i /></div><small>10+ characters, upper & lower case, a number.</small></>}
+        {mode !== 'reset' && fld('Email', 'email', { type: 'email', autoComplete: 'email' })}
+        {mode !== 'forgot' && fld(mode === 'reset' ? 'New password' : 'Password', 'password', { type: 'password', autoComplete: mode === 'login' ? 'current-password' : 'new-password' })}
+        {(mode === 'register' || mode === 'reset') && <><div className="meter" data-s={s} style={{ '--s': s }}><i /></div><small>10+ characters, upper & lower case, a number.</small></>}
         {need && mode === 'login' && fld('Authenticator code', 'code', { inputMode: 'numeric', maxLength: 6, autoComplete: 'one-time-code' })}
         {err && <p className="err shake" role="alert" key={err}>{err}</p>}
-        <button className="btn" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
-        <button type="button" className="link" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErr(''); }}>
-          {mode === 'login' ? 'New here? Open an account' : 'Already a customer? Sign in'}</button>
+        {msg && <p className="notice" role="status">{msg}</p>}
+        <button className="btn" disabled={busy}>{busy ? 'Please wait…' : { login: 'Sign in', register: 'Create account', forgot: 'Send reset link', reset: 'Update password' }[mode]}</button>
+        {mode === 'login' && <button type="button" className="link" onClick={() => { setMode('forgot'); setErr(''); setMsg(''); }}>Forgot password?</button>}
+        <button type="button" className="link" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErr(''); setMsg(''); }}>
+          {mode === 'login' ? 'New here? Open an account' : mode === 'register' ? 'Already a customer? Sign in' : 'Back to sign in'}</button>
       </form></main>);
 }
 
