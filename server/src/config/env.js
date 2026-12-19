@@ -9,6 +9,13 @@ export const env = {
   get rpOrigin() { return process.env.RP_ORIGIN || 'http://localhost:8000'; },
   get adminEmail() { return process.env.ADMIN_EMAIL; },
   get adminPassword() { return process.env.ADMIN_PASSWORD; },
+  // password-reset e-mail (optional: without SMTP_HOST the reset link is printed in the server log instead)
+  get appUrl() { return (process.env.APP_URL || this.rpOrigin).replace(/\/+$/, ''); },
+  get smtpHost() { return process.env.SMTP_HOST || ''; },
+  get smtpPort() { return Number(process.env.SMTP_PORT) || 587; },
+  get smtpUser() { return process.env.SMTP_USER || ''; },
+  get smtpPass() { return process.env.SMTP_PASS || ''; },
+  get mailFrom() { return process.env.MAIL_FROM || 'Secure Bank <no-reply@localhost>'; },
 };
 export function assertConfig() {
   if (env.jwtSecret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
